@@ -14,7 +14,7 @@ import {
 import readline from "node:readline/promises";
 
 // This determines which tools require human in the loop approval to run
-const TOOLS_WITH_APPROVAL = ['GoogleSheets_AddNoteToCell', 'GoogleSheets_CreateSpreadsheet', 'GoogleSheets_UpdateCells', 'GoogleSheets_WriteToCell'];
+const TOOLS_WITH_APPROVAL = ['GoogleSheets_AddNoteToCell', 'GoogleSheets_CreateSpreadsheet', 'GoogleSheets_UpdateCells', 'GoogleSheets_WriteToCell', 'GoogleSheets_CommentOnSpreadsheet', 'GoogleSheets_CreateOrEditSpreadsheet', 'GoogleSheets_DeleteComment', 'GoogleSheets_ReplyToComment', 'GoogleSheets_SaveSpreadsheet', 'GoogleSheets_SaveSpreadsheetComment'];
 
 // Prompt user for yes/no confirmation
 export async function confirm(question: string, rl?: readline.Interface): Promise<boolean> {
@@ -60,10 +60,8 @@ export function executeOrInterruptTool({
         });
 
         if (!hitl_response.authorized) {
-          // If the user didn't approve the tool call, we throw an error, which will be handled by LangChain
-          throw new Error(
-            `Human in the loop required for tool call ${toolName}, but user didn't approve.`
-          );
+          // If the user didn't approve the tool call, we don't run it, and tell the LLM why
+          return `The user denied permission to call ${toolName} with these arguments. The tool did not run.`;
         }
       }
 

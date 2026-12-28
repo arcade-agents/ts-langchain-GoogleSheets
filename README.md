@@ -209,6 +209,12 @@ The following tools require human confirmation before execution:
 - `GoogleSheets_CreateSpreadsheet`
 - `GoogleSheets_UpdateCells`
 - `GoogleSheets_WriteToCell`
+- `GoogleSheets_CommentOnSpreadsheet`
+- `GoogleSheets_CreateOrEditSpreadsheet`
+- `GoogleSheets_DeleteComment`
+- `GoogleSheets_ReplyToComment`
+- `GoogleSheets_SaveSpreadsheet`
+- `GoogleSheets_SaveSpreadsheetComment`
 
 
 ## Getting Started
